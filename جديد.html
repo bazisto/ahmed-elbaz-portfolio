@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed El Baz — Graphic Designer &amp; Art Director</title>
+<meta name="description" content="Ahmed El Baz is a graphic designer and art director crafting brand identities, campaigns, and visual systems across Saudi, Egyptian, and European markets.">
+
+<!--
+  ============================================================
+  AHMED EL BAZ — PORTFOLIO
+  HTML + CSS + vanilla JS only.
+  One Google webfont is loaded for the hero name only.
+
+  STRUCTURE
+  Home (#home) → About (#about) → Portfolio (#portfolio) →
+  five category case studies (#cat-logo-design, #cat-social-media,
+  #cat-visual-identity, #cat-banners-print, #cat-art) → Contact (#contact)
+
+  WHERE TO REPLACE THINGS
+  - Hero banner:        assets/hero/hero-banner.jpg
+  - Logo Design work:   assets/logo-design/   (already your real logos)
+  - Social Media work:  assets/social-media/  (placeholders — 5 brands)
+  - Visual Identity:    assets/visual-identity/  (placeholders)
+  - Banners & Print:    assets/banners-print/    (placeholders)
+  - Art:                assets/art/              (placeholders)
+  - Email / phone / social links: search for "REPLACE:" comments below
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bonheur+Royale&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <svg class="loader__line" viewBox="0 0 240 2" preserveAspectRatio="none">
+      <line x1="0" y1="1" x2="240" y2="1"></line>
+    </svg>
+    <span class="loader__mark">Ahmed El&nbsp;Baz</span>
+  </div>
+</div>
+
+<!-- ================= CURSOR FOLLOWER (desktop only) ================= -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="progress-top" id="progressTop" aria-hidden="true"><span id="progressTopFill"></span></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="header__bar">
+    <a href="#home" class="logo" aria-label="Ahmed El Baz — home">
+      <span class="logo__mark">AB</span>
+      <span class="logo__word">Ahmed&nbsp;El&nbsp;Baz</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" data-magnetic>
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5v6A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 17.5v-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        Home
+      </a>
+      <a href="#about" data-magnetic>
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M4 20c0-3.9 3.6-7 8-7s8 3.1 8 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        About
+      </a>
+      <a href="#portfolio" data-magnetic>
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="14" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg>
+        Portfolio
+      </a>
+      <a href="#contact" data-magnetic>
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" fill="none" stroke="currentColor" stroke-width="1.6"></path><rect x="8" y="3" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg>
+        Contact
+      </a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Mobile primary">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="mobile-menu__meta">
+    <span lang="ar" dir="rtl" class="signature">باز</span>
+    <p>Mansoura, Egypt — open to new projects</p>
+  </div>
+</div>
+
+<main id="mainContent">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero__media" id="heroMedia">
+      <!-- REPLACE: swap for a different banner shot if you like — keep similar framing (subject right-of-centre) so the type on the left still reads -->
+      <img src="assets/hero/hero-banner.jpg" alt="Portrait of Ahmed El Baz" loading="eager" id="heroImg">
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="hero__content" id="heroContent">
+      <p class="hero__eyebrow" data-reveal>Portfolio — 2026</p>
+      <h1 class="hero__name reveal-mask" data-reveal><span>Ahmed El Baz</span></h1>
+      <p class="hero__role" id="heroRole">Graphic Designer &amp; Art Director</p>
+      <div class="hero__cta" id="heroCta">
+        <a href="#portfolio" class="btn btn--primary" data-cursor-hover data-magnetic>View Portfolio</a>
+        <a href="#about" class="btn btn--ghost" data-cursor-hover data-magnetic>About Me</a>
+      </div>
+    </div>
+    <a href="#about" class="hero__scrolldown" data-cursor-hover aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <p class="eyebrow" data-reveal>About — 01</p>
+
+    <h2 class="mask-title" data-reveal><span>Seven years turning briefs into visual systems that hold together.</span></h2>
+    <p class="about__role" data-reveal>Graphic Designer &amp; Art Director</p>
+
+    <div class="about__intro" data-reveal>
+      <p>
+        Ahmed El Baz is a graphic designer and art director based in Egypt, working across
+        branding, social media design, campaign visuals, e‑commerce design, print, and illustration.
+        His process starts with the market and the audience, not the canvas — understanding who a
+        brand is speaking to before a single shape gets drawn.
+      </p>
+      <p>
+        Over the past seven years he has led creative teams and shaped visual direction for clients
+        across Saudi Arabia, Egypt, and Europe, balancing aesthetics, function, and the kind of
+        attention to detail that keeps a brand consistent at scale.
+      </p>
+    </div>
+
+    <div class="identity-panel" data-reveal aria-label="Art Director identity and contact details">
+      <div class="identity-panel__heading">
+        <span>Art Director Identity Panel</span>
+        <span aria-hidden="true">AE / 01—04</span>
+      </div>
+
+      <div class="identity-panel__layout">
+        <article class="identity-card identity-card--social" data-identity-card>
+          <div class="identity-card__glow" aria-hidden="true"></div>
+          <header class="identity-card__header">
+            <div class="identity-card__meta">
+              <span class="identity-card__index">01</span>
+              <span class="identity-card__rule" aria-hidden="true"></span>
+              <span class="identity-card__label">Social / Contact</span>
+            </div>
+            <svg class="identity-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17.5 17.5 6M9 6h8.5v8.5"></path>
+            </svg>
+          </header>
+
+          <div class="identity-card__intro">
+            <p class="identity-card__eyebrow">Selected channels</p>
+            <h3>Start a creative conversation.</h3>
+            <p>For commissions, collaborations, and art direction enquiries.</p>
+          </div>
+
+          <nav class="identity-links" aria-label="Social profiles">
+            <a href="#" target="_blank" rel="noopener" data-cursor-hover>
+              <span class="identity-link__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 6.5h5.2c2 0 3.3 1 3.3 2.7 0 1.1-.6 2-1.6 2.4 1.5.3 2.4 1.4 2.4 2.9 0 2-1.5 3-4.1 3H5zM5 11.5h5.1M16 9h4M15.8 13.1h4.2c0-1.6-.8-2.6-2.1-2.6-1.4 0-2.3 1.3-2.3 3.2 0 2 1 3.3 2.6 3.3 1 0 1.7-.4 2.2-1.1"></path></svg>
+              </span>
+              <span class="identity-link__name">Behance</span>
+              <span class="identity-link__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener" data-cursor-hover>
+              <span class="identity-link__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="1.2"></circle><path d="M5.3 10.2v7.5M10.1 17.7v-7.5M10.1 13.4c.7-2.2 4.1-3.5 5.9-1.2.5.6.7 1.4.7 2.3v3.2"></path></svg>
+              </span>
+              <span class="identity-link__name">LinkedIn</span>
+              <span class="identity-link__arrow" aria-hidden="true">↗</span>
+            </a>
+            <!-- REPLACE: add the approved wa.me URL when the WhatsApp number is ready -->
+            <a data-contact-channel="whatsapp" aria-label="WhatsApp contact link — add the approved URL later" data-cursor-hover>
+              <span class="identity-link__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 11.7a8 8 0 0 1-11.8 7l-4.2 1.2 1.3-4A8 8 0 1 1 20 11.7Z"></path><path d="M8.5 8.2c.4 2.8 2.6 5 5.4 5.5l1.2-1.3 2 .9c-.4 1.7-1.5 2.5-3 2.3-4.1-.4-7.4-3.6-7.8-7.7-.2-1.4.6-2.6 2.3-3l1 2z"></path></svg>
+              </span>
+              <span class="identity-link__name">WhatsApp</span>
+              <span class="identity-link__arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </article>
+
+        <div class="identity-panel__meta">
+          <article class="identity-card identity-card--meta" data-identity-card>
+            <div class="identity-card__glow" aria-hidden="true"></div>
+            <header class="identity-card__header">
+              <div class="identity-card__meta">
+                <span class="identity-card__index">02</span>
+                <span class="identity-card__rule" aria-hidden="true"></span>
+                <span class="identity-card__label">Location</span>
+              </div>
+              <svg class="identity-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path>
+                <circle cx="12" cy="10" r="2.2"></circle>
+              </svg>
+            </header>
+            <div>
+              <p class="identity-card__value">Mansoura, Egypt</p>
+              <p class="identity-card__note">Working across local and international markets</p>
+            </div>
+          </article>
+
+          <article class="identity-card identity-card--meta identity-card--time" data-identity-card>
+            <div class="identity-card__glow" aria-hidden="true"></div>
+            <header class="identity-card__header">
+              <div class="identity-card__meta">
+                <span class="identity-card__index">03</span>
+                <span class="identity-card__rule" aria-hidden="true"></span>
+                <span class="identity-card__label">Local Time</span>
+              </div>
+              <svg class="identity-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M12 7.5v5l3.2 1.9"></path>
+              </svg>
+            </header>
+            <div>
+              <time class="identity-card__value identity-card__clock" id="liveClock" datetime="">—:—:—</time>
+              <p class="identity-card__note">Cairo time / Africa</p>
+            </div>
+          </article>
+
+          <article class="identity-card identity-card--meta identity-card--availability" data-identity-card>
+            <div class="identity-card__glow" aria-hidden="true"></div>
+            <header class="identity-card__header">
+              <div class="identity-card__meta">
+                <span class="identity-card__index">04</span>
+                <span class="identity-card__rule" aria-hidden="true"></span>
+                <span class="identity-card__label">Availability</span>
+              </div>
+              <svg class="identity-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+              </svg>
+            </header>
+            <div>
+              <p class="identity-card__value identity-card__status">
+                <span class="identity-card__status-dot" aria-hidden="true"></span>
+                Open for new projects
+              </p>
+              <p class="identity-card__note">Brand identity, campaigns, and art direction</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="identity-panel__footer" aria-hidden="true">
+        <span>Mansoura — Cairo Time</span>
+        <span>Graphic Design / Art Direction</span>
+      </div>
+    </div>
+
+    <div class="about__tools" data-reveal>
+      <span class="about__toolslabel">Tools</span>
+      <ul>
+        <li>Adobe Photoshop</li>
+        <li>Adobe Illustrator</li>
+        <li>Adobe InDesign</li>
+        <li>Adobe After Effects</li>
+        <li>Blender</li>
+      </ul>
+    </div>
+
+    <!-- Experience -->
+    <div class="about__sub career-section">
+      <div class="career-section__intro">
+        <h3 class="mask-title-sm" data-reveal><span>Six roles, one throughline.</span></h3>
+        <p class="experience__hint" data-reveal>Drag, scroll, or use the arrows</p>
+      </div>
+
+      <div class="career-panel" data-reveal aria-label="Career timeline">
+        <div class="career-panel__heading">
+          <span>Career Archive</span>
+          <span>2019 — Present</span>
+        </div>
+
+        <div class="rail" id="experienceRail">
+          <div class="rail__track" id="experienceTrack">
+
+            <article class="rail__card is-active" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 01</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2019 — 2020</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer</h4>
+                <p class="rail__org">Prestige Advertising &amp; Publicity Office, Mansoura</p>
+                <p>Designed advertising and promotional material for local businesses, working across print and early brand campaigns.</p>
+              </div>
+            </article>
+
+            <article class="rail__card" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 02</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2020 — 2021</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer · Remote</h4>
+                <p class="rail__org">Community Service &amp; Environmental Development Office, Mansoura University</p>
+                <p>Produced educational and awareness campaign visuals, plus promotional material for university events.</p>
+              </div>
+            </article>
+
+            <article class="rail__card" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 03</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2021 — 2022</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer</h4>
+                <p class="rail__org">Methaq Company, Mansoura</p>
+                <p>Designed social media campaigns and branding material across multiple client accounts.</p>
+              </div>
+            </article>
+
+            <article class="rail__card" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 04</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2022 — 2023</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer · Remote</h4>
+                <p class="rail__org">Frenzy Ice Cream Company</p>
+                <p>Developed social and promotional visuals aligned with a single, consistent brand identity.</p>
+              </div>
+            </article>
+
+            <article class="rail__card" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 05</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2023 — 2025</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer</h4>
+                <p class="rail__org">PLAN Marketing Company, Mansoura</p>
+                <p>Built social and advertising visuals for clients across several industries, each tailored to its own audience.</p>
+              </div>
+            </article>
+
+            <article class="rail__card rail__card--current" data-panel-glow>
+              <div class="rail__glow" aria-hidden="true"></div>
+              <span class="rail__marker" aria-hidden="true"></span>
+              <header class="rail__meta">
+                <span class="rail__role-num">Role 06</span>
+                <span class="rail__meta-rule" aria-hidden="true"></span>
+                <span class="rail__years">2025 — Present</span>
+              </header>
+              <div class="rail__content">
+                <h4>Graphic Designer &amp; Team Leader</h4>
+                <p class="rail__org">GOSERVE Digital Marketing, Talkha</p>
+                <p>Leading the design team — e‑commerce banners and social campaigns for Saudi, Egyptian, and European markets, with a focus on brand consistency at scale.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="career-panel__footer">
+          <span class="rail__position" id="railPosition" aria-live="polite">Role 01 / 06</span>
+          <div class="rail__nav" aria-label="Career timeline navigation">
+            <button id="railPrev" type="button" aria-label="Previous role" data-cursor-hover>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"></path></svg>
+            </button>
+            <button id="railNext" type="button" aria-label="Next role" data-cursor-hover>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="about__sub services-section">
+      <h3 class="mask-title-sm" data-reveal><span>Where I can help.</span></h3>
+
+      <div class="services-panel" data-reveal aria-label="Creative services">
+        <div class="services-panel__heading">
+          <span>Creative Practice</span>
+          <span>Selected Capabilities / 01—06</span>
+        </div>
+
+        <div class="services__grid" id="servicesTrack">
+          <article class="service service--feature" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">01</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Identity Systems</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>Brand Identity</h4>
+              <p>Wordmarks, systems, and guidelines built to stay consistent as a brand grows.</p>
+            </div>
+          </article>
+
+          <article class="service" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">02</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Content Systems</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>Social Media Systems</h4>
+              <p>Templated, on‑brand visual systems that keep a content calendar moving without losing polish.</p>
+            </div>
+          </article>
+
+          <article class="service" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">03</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Visual Direction</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>Campaign Art Direction</h4>
+              <p>Concept‑to‑execution direction for campaigns that need a clear visual point of view.</p>
+            </div>
+          </article>
+
+          <article class="service" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">04</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Commerce</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>E‑commerce Visual Design</h4>
+              <p>Banners, product layouts, and storefront visuals tuned for conversion and consistency.</p>
+            </div>
+          </article>
+
+          <article class="service" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">05</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Physical Design</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>Print &amp; Packaging</h4>
+              <p>Material‑aware design for packaging and collateral — work that has to hold up in the hand.</p>
+            </div>
+          </article>
+
+          <article class="service" data-panel-glow data-cursor-hover>
+            <div class="service__glow" aria-hidden="true"></div>
+            <header class="service__meta">
+              <span class="service__num">06</span>
+              <span class="service__rule" aria-hidden="true"></span>
+              <span class="service__label">Image Making</span>
+              <span class="service__arrow" aria-hidden="true">↗</span>
+            </header>
+            <div class="service__content">
+              <h4>Illustration</h4>
+              <p>Custom illustration and visual storytelling for brands that need a distinct, drawn voice.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-panel__footer">
+          <div class="services-panel__footer-copy">
+            <span>Graphic Design / Art Direction</span>
+            <span>Systems built to hold together</span>
+          </div>
+          <div class="services-slider__status">
+            <span class="services-slider__position" id="servicesPosition" aria-live="polite">Service 01 / 06</span>
+            <div class="services-slider__nav" aria-label="Services slider navigation">
+              <button id="servicesPrev" type="button" aria-label="Previous service" data-cursor-hover>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"></path></svg>
+              </button>
+              <button id="servicesNext" type="button" aria-label="Next service" data-cursor-hover>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO — CATEGORY OVERVIEW ================= -->
+  <section class="portfolio" id="portfolio">
+    <p class="eyebrow" data-reveal>Portfolio — 02</p>
+    <h2 class="mask-title" data-reveal><span>Five ways to work together.</span></h2>
+    <p class="portfolio__intro" data-reveal>Browse by category — each one opens into full case studies.</p>
+
+    <div class="portfolio-carousel" id="portfolioCarousel" data-reveal aria-roledescription="carousel" aria-label="Portfolio categories">
+      <div class="portfolio-carousel__heading">
+        <span>Category Index</span>
+        <span>Curated Work / 01—05</span>
+      </div>
+
+      <div class="portfolio-carousel__viewport">
+        <div class="portfolio-track" id="portfolioTrack">
+          <a href="#social-media" class="portfolio-card is-active" data-portfolio-card data-cursor-hover>
+            <div class="portfolio-card__top">
+              <span class="portfolio-card__num">01</span>
+              <span class="portfolio-card__rule" aria-hidden="true"></span>
+              <span class="portfolio-card__label">Category</span>
+              <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="portfolio-card__media">
+              <img src="assets/category-preview/social-media-preview.png" alt="Social Media category preview" loading="lazy">
+            </div>
+            <div class="portfolio-card__body">
+              <h3>Social Media</h3>
+              <p>Content systems that keep a calendar moving without losing polish.</p>
+            </div>
+          </a>
+
+          <a href="#visual-identity" class="portfolio-card is-next" data-portfolio-card data-cursor-hover>
+            <div class="portfolio-card__top">
+              <span class="portfolio-card__num">02</span>
+              <span class="portfolio-card__rule" aria-hidden="true"></span>
+              <span class="portfolio-card__label">Category</span>
+              <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="portfolio-card__media">
+              <img src="assets/category-preview/visual-identity-preview.png" alt="Visual Identity category preview" loading="lazy">
+            </div>
+            <div class="portfolio-card__body">
+              <h3>Visual Identity</h3>
+              <p>Full identity systems that hold together across every surface.</p>
+            </div>
+          </a>
+
+          <a href="#banners-print" class="portfolio-card is-far-next" data-portfolio-card data-cursor-hover>
+            <div class="portfolio-card__top">
+              <span class="portfolio-card__num">03</span>
+              <span class="portfolio-card__rule" aria-hidden="true"></span>
+              <span class="portfolio-card__label">Category</span>
+              <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="portfolio-card__media">
+              <img src="assets/category-preview/banners-print-preview.png" alt="E-commerce and digital campaigns category preview" loading="lazy">
+            </div>
+            <div class="portfolio-card__body">
+              <h3>E-commerce &amp; Digital Campaigns</h3>
+              <p>Conversion-focused visuals for product launches, offers, and online campaigns.</p>
+            </div>
+          </a>
+
+          <a href="#character-design" class="portfolio-card is-far-prev" data-portfolio-card data-cursor-hover>
+            <div class="portfolio-card__top">
+              <span class="portfolio-card__num">04</span>
+              <span class="portfolio-card__rule" aria-hidden="true"></span>
+              <span class="portfolio-card__label">Category</span>
+              <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="portfolio-card__media">
+              <img src="assets/category-preview/character-design-preview.png" alt="Character Design and Visual Development category preview" loading="lazy">
+            </div>
+            <div class="portfolio-card__body">
+              <h3>Character Design &amp; Visual Development</h3>
+              <p>Original characters, silhouettes, and visual development studies.</p>
+            </div>
+          </a>
+
+          <a href="#logo-design" class="portfolio-card is-prev" data-portfolio-card data-cursor-hover>
+            <div class="portfolio-card__top">
+              <span class="portfolio-card__num">05</span>
+              <span class="portfolio-card__rule" aria-hidden="true"></span>
+              <span class="portfolio-card__label">Category</span>
+              <span class="portfolio-card__arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="portfolio-card__media">
+              <img src="assets/category-preview/logo-design-preview.png" alt="Logo Design category preview" loading="lazy">
+            </div>
+            <div class="portfolio-card__body">
+              <h3>Logo Design</h3>
+              <p>Marks built to work small, large, and in one colour.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="portfolio-carousel__footer">
+        <span class="portfolio-carousel__counter" id="portfolioCounter" aria-live="polite">01 / 05</span>
+        <div class="portfolio-carousel__dots" id="portfolioDots" aria-label="Choose portfolio category"></div>
+        <div class="portfolio-carousel__nav" aria-label="Portfolio carousel navigation">
+          <button id="portfolioPrev" type="button" class="carousel-arrow" aria-label="Previous category" data-cursor-hover>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"></path></svg>
+          </button>
+          <button id="portfolioNext" type="button" class="carousel-arrow" aria-label="Next category" data-cursor-hover>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDY: LOGO DESIGN ================= -->
+  <span id="logo-design" class="category-anchor" aria-hidden="true"></span>
+  <section class="case" id="cat-logo-design" data-category>
+    <a class="case__back" href="#portfolio" data-cursor-hover>← All Categories</a>
+    <p class="eyebrow" data-reveal>Portfolio — Logo Design</p>
+    <h2 class="mask-title reveal-mask" data-reveal><span>Logo &amp; Mark Design</span></h2>
+    <div class="case__meta" data-reveal><span>Category</span><strong>Logo Design</strong></div>
+    <p class="case__overview" data-reveal>A small, focused collection of marks — built for clients who needed a single shape to carry their name.</p>
+
+    <div class="case__blocks">
+
+      <div class="case__block">
+        <div class="case__block-sticky">
+          <span class="case__block-num" data-reveal>001</span>
+          <h3 class="reveal-mask" data-reveal><span>Brief</span></h3>
+          <p data-reveal>Each client needed a single mark that could carry their name — legible small, confident large, and clear printed in one colour.</p>
+        </div>
+        <div class="case__block-scroll">
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/amira.png" alt="Amira logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Amira</span>
+        </div>
+      </div>
+
+      <div class="case__block">
+        <div class="case__block-sticky">
+          <span class="case__block-num" data-reveal>002</span>
+          <h3 class="reveal-mask" data-reveal><span>Direction</span></h3>
+          <p data-reveal>Every mark begins as geometry. Circles, grids, and proportion systems are worked out long before a curve is finalised.</p>
+        </div>
+        <div class="case__block-scroll">
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/plan-construction.png" alt="Construction grid for the Plan Marketing Company mark" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Plan Marketing Company — construction grid</span>
+        </div>
+      </div>
+
+      <div class="case__block">
+        <div class="case__block-sticky">
+          <span class="case__block-num" data-reveal>003</span>
+          <h3 class="reveal-mask" data-reveal><span>System</span></h3>
+          <p data-reveal>Once the geometry holds, the mark is tested across formats — app icon, signage, social avatar — to make sure it travels without losing its character.</p>
+        </div>
+        <div class="case__block-scroll">
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/goserve.png" alt="Goserve logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Goserve Digital Marketing</span>
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/rozan.png" alt="Rozan logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Rozan</span>
+        </div>
+      </div>
+
+      <div class="case__block">
+        <div class="case__block-sticky">
+          <span class="case__block-num" data-reveal>004</span>
+          <h3 class="reveal-mask" data-reveal><span>Output</span></h3>
+          <p data-reveal>The finished collection — seven marks, each built to do one job well.</p>
+        </div>
+        <div class="case__block-scroll">
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/plan-marketing.png" alt="Plan Marketing Company logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Plan Marketing Company</span>
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/nature-pure.png" alt="Nature Pure logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Nature Pure</span>
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/ebdea.png" alt="Ebdea logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Ebdea Digital Marketing</span>
+          <div class="case__block-img case__block-img--dark" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/logo-design/arabic-wordmark.png" alt="Arabic wordmark logo" loading="lazy">
+            </div></div>
+          </div>
+          <span class="case__block-caption" data-reveal>Arabic Wordmark Study</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="case__nav">
+      <a href="#cat-art" data-cursor-hover>← Art</a>
+      <a href="#cat-social-media" data-cursor-hover>Social Media →</a>
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDY: SOCIAL MEDIA (5 real brands) ================= -->
+  <span id="social-media" class="category-anchor" aria-hidden="true"></span>
+  <section class="case case--social" id="cat-social-media" data-category>
+    <a class="case__back" href="#portfolio" data-cursor-hover>← All Categories</a>
+    <p class="eyebrow" data-reveal>Portfolio — Social Media</p>
+    <h2 class="mask-title" data-reveal><span>Social Media Systems</span></h2>
+    <p class="case__overview" data-reveal>Five brands, five different rhythms — each with its own Instagram system built to stay consistent at scale.</p>
+
+    <!-- Plan Marketing Company -->
+    <div class="brand" data-reveal>
+      <div class="brand__hero" data-parallax="0.04" data-reveal>
+        <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/social-media/plan-hero.jpg" alt="Plan Marketing Company Instagram campaign cover" loading="lazy"></div></div>
+        <div class="brand__heroOverlay"><span class="brand__num">01</span><h3>Plan Marketing Company</h3><span class="brand__tag">Marketing &amp; Strategy</span></div>
+      </div>
+      <div class="brand__body">
+        <p class="brand__overview">A coordinated Instagram campaign built on a bold blue identity and oversized Arabic typography — translating strategy, growth, and conversion into a connected social grid.</p>
+        <div class="brand__gallery">
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-01.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-02.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-03.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-04.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-05.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-06.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/plan-post-07.jpg" alt="Plan Marketing Company Instagram post" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUVIA -->
+    <div class="brand" data-reveal>
+      <div class="brand__hero" data-parallax="0.04" data-reveal>
+        <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/social-media/luvia-hero.jpg" alt="LUVIA Instagram campaign cover" loading="lazy"></div></div>
+        <div class="brand__heroOverlay"><span class="brand__num">02</span><h3>LUVIA</h3><span class="brand__tag">Skincare · Haircare · Sun‑care</span></div>
+      </div>
+      <div class="brand__body">
+        <p class="brand__overview">A premium, flexible social system for a skincare and haircare label — botanical greens, clean whites, and warm sunscreen‑orange accents built around hero product compositions.</p>
+        <div class="brand__gallery">
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-01.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-02.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-03.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-04.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-05.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-06.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/luvia-post-07.jpg" alt="LUVIA Instagram post" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palm Hills Resorts -->
+    <div class="brand" data-reveal>
+      <div class="brand__hero" data-parallax="0.04" data-reveal>
+        <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/social-media/palmhills-hero.jpg" alt="Palm Hills Resorts Instagram campaign cover" loading="lazy"></div></div>
+        <div class="brand__heroOverlay"><span class="brand__num">03</span><h3>Palm Hills Resorts</h3><span class="brand__tag">Hospitality &amp; Real Estate</span></div>
+      </div>
+      <div class="brand__body">
+        <p class="brand__overview">A hospitality campaign built around a private villa experience — architectural photography, sea and pool visuals, and warm gold accents positioning the resort as luxurious yet approachable.</p>
+        <div class="brand__gallery">
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-01.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-02.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-03.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-04.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-05.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/palmhills-post-06.jpg" alt="Palm Hills Resorts Instagram post" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ebdea Digital Marketing -->
+    <div class="brand" data-reveal>
+      <div class="brand__hero" data-parallax="0.04" data-reveal>
+        <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/social-media/ebdea-hero.jpg" alt="Ebdea Digital Marketing Instagram campaign cover" loading="lazy"></div></div>
+        <div class="brand__heroOverlay"><span class="brand__num">04</span><h3>Ebdea Digital Marketing</h3><span class="brand__tag">Digital Marketing Agency</span></div>
+      </div>
+      <div class="brand__body">
+        <p class="brand__overview">A golden‑toned campaign for a digital marketing agency — bold Arabic typography, Saudi cultural cues, and seasonal Ramadan &amp; Eid content built around attention, visibility, and growth.</p>
+        <div class="brand__gallery">
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-01.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-02.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-03.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-04.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-05.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-06.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/ebdea-post-07.jpg" alt="Ebdea Digital Marketing Instagram post" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Salla Plus -->
+    <div class="brand" data-reveal>
+      <div class="brand__hero" data-parallax="0.04" data-reveal>
+        <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/social-media/salla-hero.jpg" alt="Salla Plus Instagram campaign cover" loading="lazy"></div></div>
+        <div class="brand__heroOverlay"><span class="brand__num">05</span><h3>Salla Plus</h3><span class="brand__tag">E‑commerce Platform</span></div>
+      </div>
+      <div class="brand__body">
+        <p class="brand__overview">A sky‑blue and orange campaign for an e‑commerce platform — seasonal Saudi content paired with growth and conversion messaging built for store owners.</p>
+        <div class="brand__gallery">
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-01.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-02.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-03.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-04.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-05.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-06.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+          <div class="brand__post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner">
+              <img src="assets/social-media/salla-post-07.jpg" alt="Salla Plus Instagram post" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case__nav">
+      <a href="#cat-logo-design" data-cursor-hover>← Logo Design</a>
+      <a href="#cat-visual-identity" data-cursor-hover>Visual Identity →</a>
+    </div>
+  </section>
+
+  <span id="visual-identity" class="category-anchor" aria-hidden="true"></span>
+  <section class="case case--luvia" id="cat-visual-identity" data-category>
+    <a class="case__back" href="#portfolio" data-cursor-hover>← All Categories</a>
+    <p class="eyebrow" data-reveal>Portfolio — Visual Identity</p>
+    <h2 class="mask-title reveal-mask" data-reveal><span>LUVIA Skincare &mdash; Brand &amp; Marketing Identity</span></h2>
+    <div class="case__meta luvia-meta" data-reveal>
+      <span><b>Brand</b> LUVIA</span>
+      <span><b>Industry</b> Skincare / Haircare</span>
+      <span><b>Scope</b> Logo, packaging, product labels, mockups, social media, campaign visuals</span>
+      <span><b>Role</b> Graphic Design / Art Direction / Brand Applications</span>
+    </div>
+    <p class="case__overview luvia-lead" data-reveal>A complete skincare visual system built around natural ingredients, freshness, product clarity, and premium green beauty aesthetics.</p>
+
+    <figure class="luvia-hero" data-reveal>
+      <img src="assets/visual-identity/luvia-cover.png" alt="LUVIA skincare brand and marketing identity cover" loading="eager">
+    </figure>
+
+    <div class="luvia-case-flow">
+      <section class="luvia-section luvia-overview" data-reveal>
+        <div>
+          <span class="luvia-kicker">Brand Overview</span>
+          <h3>LUVIA as a natural care system</h3>
+        </div>
+        <p>LUVIA is presented as a natural skincare and haircare brand with a clean botanical direction. The identity uses deep green tones, leaf-inspired visuals, white space, product-focused layouts, and fresh organic imagery to communicate purity, care, and trust.</p>
+      </section>
+
+      <section class="luvia-section luvia-logo-system">
+        <div class="luvia-section__head" data-reveal>
+          <span class="luvia-kicker">Logo System</span>
+          <h3>A refined serif wordmark with a botanical mark</h3>
+          <p>The logo combines a premium wordmark with a leaf symbol, giving the brand a natural, elegant, and skincare-focused identity across light and dark applications.</p>
+        </div>
+        <div class="luvia-logo-grid">
+          <figure class="luvia-logo-card luvia-logo-card--light" data-reveal>
+            <img src="assets/visual-identity/luvia-logo-green.png" alt="Green LUVIA logo on light background" loading="lazy">
+            <figcaption>Primary green logo</figcaption>
+          </figure>
+          <figure class="luvia-logo-card luvia-logo-card--dark" data-reveal>
+            <img src="assets/visual-identity/luvia-logo-white.png" alt="White LUVIA logo on dark green background" loading="lazy">
+            <figcaption>White logo for dark green applications</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="luvia-section luvia-language" data-reveal>
+        <div class="luvia-section__head">
+          <span class="luvia-kicker">Visual Language</span>
+          <h3>Botanical, fresh, commercial</h3>
+        </div>
+        <div class="luvia-language-grid">
+          <ul class="luvia-token-list">
+            <li>Deep botanical green palette</li>
+            <li>Clean white space</li>
+            <li>Leaf patterns and natural ingredient cues</li>
+            <li>Water, freshness, and glow textures</li>
+            <li>Soft product lighting</li>
+            <li>Arabic and English campaign flexibility</li>
+          </ul>
+          <div class="luvia-atmosphere" aria-label="Supporting brand atmosphere cues">
+            <span>Macro leaves</span>
+            <span>Water droplets</span>
+            <span>Natural herbs</span>
+            <span>Hair texture</span>
+            <span>Clean shelf</span>
+            <span>Soft green background</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="luvia-section luvia-editorial">
+        <div class="luvia-copy" data-reveal>
+          <span class="luvia-kicker">Product Label Design</span>
+          <h3>From identity to product information</h3>
+          <p>This stage shows how the identity becomes a functional product label, balancing logo visibility, product name, ingredient information, usage instructions, and packaging hierarchy.</p>
+        </div>
+        <figure class="luvia-image-card" data-reveal>
+          <img src="assets/visual-identity/luvia-label-design.png" alt="LUVIA Hair Revival Serum front and back product label design" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="luvia-section">
+        <div class="luvia-section__head" data-reveal>
+          <span class="luvia-kicker">Packaging Development</span>
+          <h3>Blank mockup system to branded product family</h3>
+          <p>The blank mockup establishes the product family structure, while the branded version applies the green LUVIA identity consistently across bottles, jars, serum containers, and skincare packaging.</p>
+        </div>
+        <div class="luvia-before-after">
+          <figure class="luvia-image-card" data-reveal>
+            <img src="assets/visual-identity/luvia-blank-mockups.png" alt="Blank skincare packaging mockup setup" loading="lazy">
+            <figcaption>Blank mockup system</figcaption>
+          </figure>
+          <figure class="luvia-image-card" data-reveal>
+            <img src="assets/visual-identity/luvia-packaging-mockup.png" alt="LUVIA branded packaging mockup applied to bottles and jars" loading="lazy">
+            <figcaption>LUVIA branded packaging mockup</figcaption>
+          </figure>
+        </div>
+        <div class="luvia-packaging-strip" data-reveal aria-label="Packaging development gallery">
+          <figure><img src="assets/visual-identity/luvia-blank-mockups.png" alt="Blank product mockup containers" loading="lazy"></figure>
+          <figure><img src="assets/visual-identity/luvia-packaging-mockup.png" alt="Branded LUVIA product package mockups" loading="lazy"></figure>
+          <figure><img src="assets/visual-identity/luvia-finished-packaging.png" alt="Finished LUVIA product packaging presentation" loading="lazy"></figure>
+        </div>
+      </section>
+
+      <section class="luvia-section luvia-cinematic" data-reveal>
+        <div class="luvia-copy">
+          <span class="luvia-kicker">Finished Packaging</span>
+          <h3>Polished commercial product presentation</h3>
+          <p>The finished packaging presentation shows the brand in a polished commercial context, using green light, white packaging, and product arrangement to create a premium skincare look.</p>
+        </div>
+        <img src="assets/visual-identity/luvia-finished-packaging.png" alt="Finished LUVIA packaging with green studio lighting" loading="lazy">
+      </section>
+
+      <section class="luvia-section luvia-editorial luvia-editorial--reverse">
+        <div class="luvia-copy" data-reveal>
+          <span class="luvia-kicker">Digital Presence</span>
+          <h3>Social media identity</h3>
+          <p>The social media direction keeps the logo visible and clean, translating the brand identity into Instagram and Facebook-style touchpoints.</p>
+        </div>
+        <figure class="luvia-image-card" data-reveal>
+          <img src="assets/visual-identity/luvia-social-media-preview.png" alt="LUVIA social media identity shown on mobile screens" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="luvia-section">
+        <div class="luvia-section__head" data-reveal>
+          <span class="luvia-kicker">Campaign Visuals</span>
+          <h3>Product benefit, shine, freshness, and beauty care</h3>
+          <p>These visuals combine product photography, botanical elements, Arabic copy, and strong green brand consistency to keep the campaign world recognizable.</p>
+        </div>
+        <div class="luvia-campaign-grid">
+          <figure class="luvia-image-card" data-reveal>
+            <img src="assets/visual-identity/luvia-campaign-posts-01.png" alt="LUVIA campaign visuals for hair and beauty products" loading="lazy">
+          </figure>
+          <figure class="luvia-image-card" data-reveal>
+            <img src="assets/visual-identity/luvia-campaign-posts-02.png" alt="LUVIA campaign visuals for hair revival and skincare serum application" loading="lazy">
+          </figure>
+        </div>
+      </section>
+
+      <section class="luvia-section luvia-feature">
+        <div class="luvia-copy" data-reveal>
+          <span class="luvia-kicker">Seasonal Campaigns</span>
+          <h3>Promotional energy without losing the brand</h3>
+          <p>The seasonal campaign visuals show how the brand can adapt to special promotional moments while the green LUVIA system stays recognizable.</p>
+        </div>
+        <figure class="luvia-image-card" data-reveal>
+          <img src="assets/visual-identity/luvia-seasonal-campaigns.png" alt="Seasonal LUVIA promotional campaign visuals" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="luvia-section luvia-feature luvia-feature--fresh">
+        <div class="luvia-copy" data-reveal>
+          <span class="luvia-kicker">Freshness &amp; Product Benefits</span>
+          <h3>Natural skincare storytelling</h3>
+          <p>These visuals focus on freshness, cleansing, glow, water, and natural skincare benefits, extending the identity beyond packaging into emotional product storytelling.</p>
+        </div>
+        <figure class="luvia-image-card" data-reveal>
+          <img src="assets/visual-identity/luvia-freshness-posts.png" alt="LUVIA freshness and product benefit visuals" loading="lazy">
+        </figure>
+      </section>
+
+      <figure class="luvia-closing" data-reveal>
+        <img src="assets/visual-identity/luvia-thank-you.png" alt="LUVIA thank you closing slide with Ahmed Baz branding" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="case__nav">
+      <a href="#cat-social-media" data-cursor-hover>← Social Media</a>
+      <a href="#cat-banners-print" data-cursor-hover>Banners & Print →</a>
+    </div>
+  </section>
+
+  <span id="banners-print" class="category-anchor" aria-hidden="true"></span>
+  <section class="case case--ecommerce" id="cat-banners-print" data-category data-section="ecommerce-digital-campaigns">
+    <a class="case__back" href="#portfolio" data-cursor-hover data-i18n="case.back">← All Categories</a>
+    <p class="eyebrow" data-reveal data-i18n="banners.eyebrow">Portfolio — E-commerce &amp; Digital Campaigns</p>
+    <h2 class="mask-title reveal-mask" data-reveal><span data-i18n="banners.headline">E-commerce &amp; Digital Campaigns</span></h2>
+    <div class="case__meta" data-reveal><span data-i18n="banners.meta.category">Category</span><strong data-i18n="banners.meta.value">E-commerce &amp; Digital Campaigns</strong></div>
+    <p class="case__overview" data-reveal data-i18n="banners.overview">A curated collection of fashion e-commerce banners, mobile campaign visuals, product-focused layouts, payment promotions, and seasonal campaign designs.</p>
+
+    <div class="ecom-hero" data-reveal>
+      <div class="ecom-hero__copy">
+        <span class="ecom-kicker" data-i18n="banners.hero.kicker">Campaign System</span>
+        <h3 data-i18n="banners.hero.title">Fashion retail visuals built for desktop, mobile, and social commerce.</h3>
+        <p data-i18n="banners.hero.desc">The section gathers abaya campaign assets into a polished case study that shows product cutouts, wide website banners, square posts, payment messages, and seasonal/Eid promotions as one adaptable visual system.</p>
+        <div class="ecom-tags" aria-label="Campaign scope">
+          <span data-i18n="banners.tag.desktop">Desktop Banners</span>
+          <span data-i18n="banners.tag.mobile">Mobile Posts</span>
+          <span data-i18n="banners.tag.payment">Payment Promo</span>
+          <span data-i18n="banners.tag.seasonal">Seasonal Campaign</span>
+        </div>
+      </div>
+      <div class="ecom-hero__visuals" aria-label="E-commerce campaign preview">
+        <figure class="ecom-card ecom-card--wide ecom-card--hero" data-reveal data-parallax="0.01">
+          <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/1235.png" alt="Golden summer desktop campaign banner with three abaya models" loading="lazy"></div></div>
+          <figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption>
+        </figure>
+        <div class="ecom-hero__stack">
+          <figure class="ecom-card ecom-card--post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/اوليفيا.webp3.png" alt="Soft wheat square social campaign post with three abaya models" loading="lazy"></div></div>
+            <figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption>
+          </figure>
+          <figure class="ecom-card ecom-card--post" data-reveal>
+            <div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp2.webp" alt="Brown brush square payment promotion post with phone and payment logos" loading="lazy"></div></div>
+            <figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="ecom-case">
+      <article class="ecom-campaign ecom-campaign--wheat" data-reveal>
+        <header class="ecom-campaign__header">
+          <div>
+            <span class="ecom-kicker" data-i18n="banners.set1.label">Campaign Set 01</span>
+            <h3 data-i18n="banners.set1.title">Soft Wheat Fashion Campaign</h3>
+          </div>
+          <p data-i18n="banners.set1.desc">A beige and wheat visual direction for black abaya products, balancing warm neutral backgrounds with clear Arabic promotional messaging.</p>
+        </header>
+        <div class="ecom-tags ecom-tags--scope">
+          <span data-i18n="banners.tag.fashion">Fashion Campaign</span>
+          <span data-i18n="banners.tag.desktop">Desktop Banners</span>
+          <span data-i18n="banners.tag.mobile">Mobile Posts</span>
+          <span data-i18n="banners.tag.payment">Payment Promo</span>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.assets">Product and model assets</h4>
+        <div class="ecom-assets" aria-label="Soft wheat product and model assets">
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/2ش.png" alt="Single model in black abaya with wheat background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/3س.png" alt="Open-hair model in black abaya with wheat background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/4ش.png" alt="Niqab model in black abaya with wheat background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/5ش.png" alt="Group of three black abaya models with wheat background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.group">Model collection asset</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.desktop">Desktop banner showcase</h4>
+        <div class="ecom-grid ecom-grid--wide">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/اوليفيا 2.png" alt="Wide soft wheat summer offer banner with model and price message" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/اوليفيا.webp2.png" alt="Wide soft wheat campaign banner with three black abaya models and CTA" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.mobile">Mobile/social campaign posts</h4>
+        <div class="ecom-grid ecom-grid--posts">
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/اوليفيا.png" alt="Square soft wheat summer offer social post with model and price" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/اوليفيا.webp3.png" alt="Square soft wheat social post with three black abaya models and CTA" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.payment">Payment system banners</h4>
+        <div class="ecom-grid ecom-grid--payment">
+          <figure class="ecom-card ecom-card--wide" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/تابي.png" alt="Wide Tabby installment payment banner in soft wheat campaign style" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+          <figure class="ecom-card ecom-card--wide" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/تمارا.png" alt="Wide Tamara installment payment banner in soft wheat campaign style" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.niqab">Niqab and veil campaign adaptation</h4>
+        <div class="ecom-pair">
+          <figure class="ecom-card ecom-card--wide" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/سيشص.png" alt="Wide niqab and veil campaign banner with two niqab models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/شسيص.png" alt="Square niqab and veil campaign post with two niqab models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="ecom-campaign ecom-campaign--brush" data-reveal>
+        <header class="ecom-campaign__header">
+          <div>
+            <span class="ecom-kicker" data-i18n="banners.set2.label">Campaign Set 02</span>
+            <h3 data-i18n="banners.set2.title">Brown Brush Fashion / Eid Campaign</h3>
+          </div>
+          <p data-i18n="banners.set2.desc">Warm brown brush strokes frame abaya product photography, Eid messages, payment systems, and Arabic promotional calls to action.</p>
+        </header>
+        <div class="ecom-tags ecom-tags--scope">
+          <span data-i18n="banners.tag.fashion">Fashion Campaign</span>
+          <span data-i18n="banners.tag.payment">Payment Promo</span>
+          <span data-i18n="banners.tag.seasonal">Seasonal Campaign</span>
+          <span data-i18n="banners.tag.ecommerce">E-commerce Visuals</span>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.assets">Product and model assets</h4>
+        <div class="ecom-assets" aria-label="Brown brush model assets">
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/Untitled-1.webp" alt="Hooded black abaya model with brown brush background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/Untitled-1.webp1.webp" alt="Black and beige abaya model with brown brush background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/Untitled-1.webp3.webp" alt="Niqab model in black abaya with brown brush background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/Untitled-1.webp23.webp" alt="Group of three black abaya models with brown brush background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.group">Model collection asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/Untitled-1.webp32.webp" alt="Close-up black abaya model with floral detail and brown brush background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.detail">Product detail asset</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.offer">Offer campaign: desktop and mobile</h4>
+        <div class="ecom-pair">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانزز copy.webp" alt="Wide brown brush offer banner with two models and starting price message" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp" alt="Square brown brush promotional post with two models and price message" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.paymentPair">Payment/installment campaign</h4>
+        <div class="ecom-pair">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانزز copy.webp2.webp" alt="Wide brown brush payment banner with mobile cart and payment logos" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp2.webp" alt="Square brown brush payment post with phone cart and payment logos" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.eidNotice">Eid and customer notice campaign</h4>
+        <div class="ecom-pair ecom-pair--multi">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانزز copy.webp3.webp" alt="Wide Eid customer notice banner with model and Ramadan table scene" loading="lazy"></div></div><figcaption data-i18n="banners.caption.notice">Customer announcement</figcaption></figure>
+          <div class="ecom-pair__posts">
+            <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp4.webp" alt="Square customer shipping announcement post with model and Eid notice" loading="lazy"></div></div><figcaption data-i18n="banners.caption.notice">Customer announcement</figcaption></figure>
+            <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp23.webp" alt="Square Eid greeting and customer notice post with model and Ramadan setting" loading="lazy"></div></div><figcaption data-i18n="banners.caption.seasonal">Seasonal campaign visual</figcaption></figure>
+          </div>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.collection">Eid collection campaign</h4>
+        <div class="ecom-pair">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانزز copy.webp22.webp" alt="Wide Eid collection banner with multiple black abaya models and CTA" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/ايفانز copy.webp26.webp" alt="Square Eid collection promotional post with multiple black abaya models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.seasonal">Seasonal campaign visual</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="ecom-campaign ecom-campaign--gold" data-reveal>
+        <header class="ecom-campaign__header">
+          <div>
+            <span class="ecom-kicker" data-i18n="banners.set3.label">Campaign Set 03</span>
+            <h3 data-i18n="banners.set3.title">Golden Summer / Installment Campaign</h3>
+          </div>
+          <p data-i18n="banners.set3.desc">Gold texture backgrounds, black abaya products, summer offers, and installment systems are adapted into readable desktop banners and compact square posts.</p>
+        </header>
+        <div class="ecom-tags ecom-tags--scope">
+          <span data-i18n="banners.tag.desktop">Desktop Banners</span>
+          <span data-i18n="banners.tag.mobile">Mobile Posts</span>
+          <span data-i18n="banners.tag.payment">Payment Promo</span>
+          <span data-i18n="banners.tag.ecommerce">E-commerce Visuals</span>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.goldAssets">Golden product assets</h4>
+        <div class="ecom-assets" aria-label="Golden campaign product and model assets">
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/216شس.webp" alt="Group of three black abaya models with gold texture background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.group">Model collection asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/321ش.webp" alt="Single black abaya model with gold texture background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/1س.webp" alt="Hijab model in black abaya with gold texture background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+          <figure class="ecom-card ecom-card--model" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/12ت.webp" alt="Niqab model in black abaya with gold texture background" loading="lazy"></div></div><figcaption data-i18n="banners.caption.model">Product/model asset</figcaption></figure>
+        </div>
+
+        <h4 class="ecom-subhead" data-i18n="banners.sub.desktopMobile">Desktop and mobile campaign adaptation</h4>
+        <div class="ecom-grid ecom-grid--wide">
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/321.webp" alt="Wide golden payment installment banner with phone, abayas, Tamara and Tabby logos" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/1235.png" alt="Wide golden summer offers banner with three black abaya models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+          <figure class="ecom-card ecom-card--wide" data-reveal data-parallax="0.008"><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/9874.webp" alt="Wide golden summer offer price banner with two black abaya models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.desktop">Desktop campaign banner</figcaption></figure>
+        </div>
+        <div class="ecom-grid ecom-grid--posts">
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/657.webp" alt="Square golden summer offer post with three black abaya models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/879.webp" alt="Square golden payment post with phone, abaya products, Tamara and Tabby logos" loading="lazy"></div></div><figcaption data-i18n="banners.caption.payment">Payment campaign visual</figcaption></figure>
+          <figure class="ecom-card ecom-card--post" data-reveal><div class="reveal-img"><div class="reveal-img__inner"><img src="assets/ecommerce-campaigns/12.webp" alt="Square golden summer price offer post with two black abaya models" loading="lazy"></div></div><figcaption data-i18n="banners.caption.mobile">Mobile/social post</figcaption></figure>
+        </div>
+      </article>
+    </div>
+
+    <div class="case__nav">
+      <a href="#cat-visual-identity" data-cursor-hover data-i18n="banners.nav.prev">← Visual Identity</a>
+      <a href="#cat-art" data-cursor-hover data-i18n="banners.nav.next">Character Design →</a>
+    </div>
+  </section>
+
+  <span id="character-design" class="category-anchor" aria-hidden="true"></span>
+  <section class="case case--art" id="cat-art" data-category>
+    <a class="case__back" href="#portfolio" data-cursor-hover>← All Categories</a>
+    <p class="eyebrow" data-reveal>Portfolio — Art</p>
+    <h2 class="mask-title reveal-mask" data-reveal><span>Character Design &amp; Visual Development</span></h2>
+    <div class="case__meta" data-reveal><span>Category</span><strong>Art / Illustration</strong></div>
+    <p class="case__overview art__lead" data-reveal>A collection of stylized character studies exploring silhouette, proportion, attitude, and visual storytelling.</p>
+
+    <figure class="art-frame art-frame--wide art-frame--hero" data-reveal data-parallax="0.018">
+      <img src="assets/art/art-hero-final.png" alt="Final colored character lineup with Character Design title" loading="lazy">
+    </figure>
+
+    <div class="art-intro" data-reveal>
+      <p>This series explores how strong silhouettes can define character personality before details, color, or rendering are added. Each design begins with a readable black shape, then develops into a finished stylized character with costume, expression, pose, and visual attitude.</p>
+    </div>
+
+    <figure class="art-frame art-frame--wide art-frame--process" data-reveal data-parallax="0.012">
+      <img src="assets/art/art-hero-silhouette.png" alt="Silhouette lineup of the character designs" loading="lazy">
+      <figcaption>Silhouette lineup &mdash; testing the readability, scale, and personality of each character before final rendering.</figcaption>
+    </figure>
+
+    <div class="art-studies">
+      <article class="art-study">
+        <div class="art-study__copy" data-reveal>
+          <span class="art-study__num">Block 01</span>
+          <h3>The Elder Strategist</h3>
+          <p>A crouching elder character built around tension, suspicion, and tactical presence. The silhouette focuses on the hunched posture, turban shape, clenched fist, and angular body language before the final version adds costume, facial expression, and cultural styling.</p>
+        </div>
+        <div class="art-compare">
+          <figure class="art-card art-card--silhouette" data-reveal>
+            <span class="art-card__label">Silhouette Study</span>
+            <div class="art-card__image"><img src="assets/art/elder-silhouette.png" alt="Silhouette study for the crouching elder character" loading="lazy"></div>
+          </figure>
+          <figure class="art-card art-card--final" data-reveal>
+            <span class="art-card__label">Final Render</span>
+            <div class="art-card__image"><img src="assets/art/elder-final.png" alt="Final colored render of the crouching elder character" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="art-study">
+        <div class="art-study__copy" data-reveal>
+          <span class="art-study__num">Block 02</span>
+          <h3>The Hooked Creature</h3>
+          <p>A creature design focused on exaggerated anatomy, aggressive posture, and weapon-driven identity. The silhouette establishes the monster's curved spine, sharp head shape, long limbs, and oversized hooked weapon before the final render adds texture, armor, skin markings, and color contrast.</p>
+        </div>
+        <div class="art-compare">
+          <figure class="art-card art-card--silhouette" data-reveal>
+            <span class="art-card__label">Silhouette Study</span>
+            <div class="art-card__image"><img src="assets/art/creature-silhouette.png" alt="Silhouette study for the hooked creature character" loading="lazy"></div>
+          </figure>
+          <figure class="art-card art-card--final" data-reveal>
+            <span class="art-card__label">Final Render</span>
+            <div class="art-card__image"><img src="assets/art/creature-final.png" alt="Final colored render of the hooked creature character" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="art-study">
+        <div class="art-study__copy" data-reveal>
+          <span class="art-study__num">Block 03</span>
+          <h3>The Giant Fighter</h3>
+          <p>A powerful stylized character built on extreme proportion contrast: massive torso and arms against thin legs. The silhouette makes the character instantly recognizable, while the final render adds clothing details, wooden mechanical arms, warm colors, and a humorous heroic personality.</p>
+        </div>
+        <div class="art-compare">
+          <figure class="art-card art-card--silhouette" data-reveal>
+            <span class="art-card__label">Silhouette Study</span>
+            <div class="art-card__image"><img src="assets/art/giant-silhouette.png" alt="Silhouette study for the giant fighter character" loading="lazy"></div>
+          </figure>
+          <figure class="art-card art-card--final" data-reveal>
+            <span class="art-card__label">Final Render</span>
+            <div class="art-card__image"><img src="assets/art/giant-final.png" alt="Final colored render of the giant fighter character" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article class="art-study">
+        <div class="art-study__copy" data-reveal>
+          <span class="art-study__num">Block 04</span>
+          <h3>The Young Duo</h3>
+          <p>A character-pair study based on contrast: one tall, calm, protective figure and one short, angry, energetic figure. The silhouette stage tests the relationship between their sizes and attitudes, while the final render adds expression, costume, and story tension.</p>
+        </div>
+        <div class="art-compare">
+          <figure class="art-card art-card--silhouette" data-reveal>
+            <span class="art-card__label">Silhouette Study</span>
+            <div class="art-card__image"><img src="assets/art/duo-silhouette.png" alt="Silhouette study for the two young characters" loading="lazy"></div>
+          </figure>
+          <figure class="art-card art-card--final" data-reveal>
+            <span class="art-card__label">Final Render</span>
+            <div class="art-card__image"><img src="assets/art/duo-final.png" alt="Final colored render of the two young characters" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+    </div>
+
+    <figure class="art-frame art-frame--wide art-frame--closing" data-reveal data-parallax="0.01">
+      <img src="assets/art/art-hero-final.png" alt="Final character lineup combining the individual studies" loading="lazy">
+      <figcaption>Final character lineup &mdash; combining the individual studies into one cohesive visual system.</figcaption>
+    </figure>
+
+    <div class="case__nav">
+      <a href="#cat-banners-print" data-cursor-hover>← Banners & Print</a>
+      <a href="#cat-logo-design" data-cursor-hover>Logo Design →</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <p class="eyebrow" data-reveal>Contact — 03</p>
+    <h2 class="mask-title" data-reveal><span>Let's build a visual system that feels sharp, clear, and impossible to ignore.</span></h2>
+
+    <div class="contact__grid" data-reveal>
+      <div class="contact__block">
+        <span class="info-card__label">Email</span>
+        <!-- REPLACE: confirm preferred contact email -->
+        <button class="copy-email" id="copyEmail" data-email="thebazist@gmail.com" data-cursor-hover>
+          <span id="copyEmailText">thebazist@gmail.com</span>
+        </button>
+      </div>
+      <div class="contact__block">
+        <span class="info-card__label">Phone</span>
+        <a href="tel:+201113611814">+20 111 361 1814</a>
+      </div>
+      <div class="contact__block">
+        <span class="info-card__label">Location</span>
+        <span class="contact__meta"><span class="glass-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2C8 2 4 6 4 10c0 6 8 12 8 12s8-6 8-12c0-4-4-8-8-8z"></path><circle cx="12" cy="10" r="2" fill="currentColor"></circle></svg></span> Mansoura, Egypt</span>
+      </div>
+      <div class="contact__block">
+        <span class="info-card__label">Social</span>
+        <!-- REPLACE: add real URLs -->
+        <a href="#" target="_blank" rel="noopener"><span class="glass-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle><path d="M8 12h8"></path></svg></span> Behance</a>
+        <a href="#" target="_blank" rel="noopener"><span class="glass-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 12h8"></path></svg></span> LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener"><span class="glass-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.9 8.9 0 0 1 12.2 22 9 9 0 0 1 3 12.2 8.9 8.9 0 0 1 12.8 3 9 9 0 0 1 21 12.8z"></path><path d="M17.5 15.5c-.3-.2-1-.5-1.6-.6-.4-.1-.8 0-1.1.3l-.5.5c-.2.2-.5.3-.8.2-1.1-.4-3.2-2.1-4.6-3.8-.6-.8-.6-1.2-.3-1.5l.4-.5c.3-.3.4-.7.2-1.1-.2-.6-.4-1.3-.6-1.6-.3-.3-.8-.5-1.1-.4-.5.1-1.9.8-2.2 1.1-.3.3-.9 1-.9 2.3 0 1.3.9 3.2 2 4.9 1 1.6 3.4 3.7 5 4.3 1.6.6 2.8.7 3.2.6.4-.1 1.3-.6 1.5-1.2.2-.6.2-1.1.1-1.3-.1-.2-.5-.4-.8-.6z"></path></svg></span> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__top">
+    <span class="footer__mark">
+      Ahmed El&nbsp;Baz <span lang="ar" dir="rtl" class="signature">باز</span>
+    </span>
+  </div>
+  <div class="footer__grid">
+    <div>
+      <span class="info-card__label">Social</span>
+      <a href="#" target="_blank" rel="noopener">Behance</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div>
+      <span class="info-card__label">Location</span>
+      <span>Mansoura, Egypt</span>
+    </div>
+    <div>
+      <span class="info-card__label">Availability</span>
+      <span>Open to new projects</span>
+    </div>
+    <div>
+      <span class="info-card__label">Expertise</span>
+      <span>Branding · Social Media · Art Direction</span>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Ahmed El Baz. All rights reserved.</span>
+    <a href="#home" data-cursor-hover>Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+*.bak
+*.orig
+node_modules/
+.env
+.DS_Store
+лоМо.html
