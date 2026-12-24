@@ -1,0 +1,16 @@
+/* Only inside the admin's preview: shows what can be opened and typed over. */
+[data-e]{cursor:pointer}
+[data-t]{cursor:text}
+.baz-over{outline:2px dashed rgba(255,247,232,.7)!important;outline-offset:3px}
+.baz-on{outline:3px solid #4C9DFF!important;outline-offset:3px}
+.baz-drop{outline:4px solid #CEFF00!important;outline-offset:3px}
+/* A large title's line box covers the small line under it; the small one stays reachable. */
+.say,.sub,.lead,.foot-line,.block-head p{position:relative;z-index:3}
+[data-t]:hover{background:rgba(76,157,255,.22)}
+[contenteditable]{outline:2px solid #4C9DFF!important;outline-offset:4px;background:#0009;min-width:1em;user-select:text;-webkit-user-select:text}
+[contenteditable]:empty::before{content:"…";opacity:.5}
+.menu-button,.present{pointer-events:none}
+.stage{user-select:auto}
+/* Nothing hides behind a scroll effect while it is being edited. */
+.swatches li,.banner-thing .thing,.onward .thing{animation:none!important}
+.cover-thing{animation-play-state:paused!important}
